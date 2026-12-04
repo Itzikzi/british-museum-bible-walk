@@ -311,6 +311,7 @@ const I={
 };
 
 /* ---------- data (from the visit plan, Nov 2026) ---------- */
+const SHARE_TEXT='מדריך למוזיאון הבריטי: מסלול מקראי על המפה, עם הסברים בעברית ופודקאסטים שקופצים לרגע הנכון.';
 const BM='https://www.britishmuseum.org/collection/object/';
 const W='https://en.wikipedia.org/wiki/';
 
@@ -762,7 +763,12 @@ function renderInfo(){
   $('#shTitle').textContent='מידע מעשי, רקע ופלייליסט';
   $('#shMeta').innerHTML='<span>לונדון, 14–22 בנובמבר 2026</span>';
   $('#shBody').innerHTML=INFO_HTML;
-  $('#shFoot').innerHTML=`<button class="nx" data-close="1"><span>חזרה למפה</span></button>`;
+  $('#shFoot').innerHTML=`<button class="glass" id="shareBtn"><span>שיתוף המדריך</span></button><button class="nx" data-close="1"><span>חזרה למפה</span></button>`;
+  $('#shareBtn').onclick=async()=>{
+    const url=location.origin+location.pathname, text=SHARE_TEXT+'\n'+url;
+    try{ if(navigator.share){ await navigator.share({title:document.title,text:SHARE_TEXT,url}); return; } }catch(e){ if(e&&e.name==='AbortError')return; }
+    window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+  };
 }
 
 /* ---------- sheet open/close via hash (Android back button closes it) ---------- */
@@ -855,6 +861,8 @@ ${[['4','100 Objects #33 – Rosetta Stone',15],['10','100 Objects #21 – Lachi
 <ul><li dir="auto">T. C. Mitchell, The Bible in the British Museum</li><li dir="auto">Irving Finkel, The Ark Before Noah</li><li dir="auto">Irving Finkel (ed.), The Cyrus Cylinder</li></ul>
 <h3>הסתייגויות</h3>
 <ul><li>תוכנית החדרים כאן סכמטית ומבוססת על המפה הרשמית 03/2026. הסדר בתוך כל חדר משוער.</li><li>פריטים המסומנים ⚠ מבוססים על מקורות משניים.</li><li>הקשרים המקראיים לפי הדעה המחקרית המקובלת; חלקם (האיל בסבך ואברהם) קישורים פופולריים בלבד.</li><li>Digging for Truth ו-Biblical Archaeology Today בגישה אפולוגטית. "עושים תנ"ך" ו-In Our Time מייצגים את הקונצנזוס האקדמי.</li><li>קישורי התמלול הישנים של ה-BBC עלולים להפנות לדף אחר. אם לא נפתח, חפשו באתר ה-BBC: "episode transcript episode N".</li></ul>
+<h3>מדריכים נוספים</h3>
+<ul><li><a href="https://itzikzi.github.io/louvre-walk/" target="_blank" rel="noopener">מדריך ללובר</a></li><li><a href="https://itzikzi.github.io/orsay-walk/" target="_blank" rel="noopener">מדריך לאורסה</a></li></ul>
 </div>`;
 
 /* ---------- boot ---------- */
